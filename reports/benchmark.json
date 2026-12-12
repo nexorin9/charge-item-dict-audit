@@ -1,0 +1,31 @@
+{
+  "display_name": "收费项目字典查重系统",
+  "wow_claim": "把财务处人工翻两版价表找重码从约 3 人日/版（经验估算·待院内实测）压到一次运行 10 分钟出候选对，且每条多带目录原文行号与依据条款",
+  "manual_baseline": {
+    "person_days": 3.0,
+    "hours": 24.0,
+    "qualifier": "经验估算 · 待院内实测"
+  },
+  "product": {
+    "one_run_minutes": 0.001,
+    "source": "reports/scale-20k.md 总耗时（若报告未生成则用 10 分钟设计目标）"
+  },
+  "saved_hours": 24.0,
+  "saved_hours_qualifier": "人工基线为经验估算 · 待院内实测",
+  "quality": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "refusal_rate": 0.2,
+    "source": "reports/gold-matrix.json"
+  },
+  "incremental_k": {
+    "value": 14.0,
+    "meaning": "模型方案相对纯字面归一基线多认出的『写法不同但同一件事』例数",
+    "source": "reports/candidate-recall.md"
+  },
+  "scale": {
+    "items": 20000.0,
+    "total_seconds": 0.051,
+    "source": "reports/scale-20k.md"
+  }
+}

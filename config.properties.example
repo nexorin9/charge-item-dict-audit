@@ -1,0 +1,31 @@
+# 收费项目字典查重系统 · 配置样例
+# 只放端点与路径；凭据一律从环境变量读（见 .env.example），本文件不写真值。
+# 复制为 config.properties 后按院内环境调整。
+
+# ---- 出站写回：HIS 字典维护接口 ----
+his.dict.base.url=${HIS_DICT_BASE_URL}
+his.change.path=/api/v1/charge-item-dict/changes
+# 入站：HIS 字典服务
+his.items.path=/api/v1/charge-items
+
+# ---- 入站：只读数据库视图 ----
+his.dict.db.view=v_his_charge_item_dict
+
+# ---- 语义判定：OpenAI-compatible 模型网关 ----
+model.base.url=${MODEL_BASE_URL}
+model.name=${MODEL_NAME}
+model.timeout.seconds=30
+model.max.retries=2
+model.temperature=0
+model.max.tokens=512
+model.concurrency=4
+model.circuit.threshold=20
+
+# ---- 本地路径与其它 ----
+dict.inbox=dict-inbox
+state.db=data/state.db
+log.dir=logs
+his.page.size=500
+http.connect.timeout.ms=5000
+candidate.limit=5000
+local.server.port=8765

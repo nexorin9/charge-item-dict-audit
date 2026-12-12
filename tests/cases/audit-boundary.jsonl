@@ -1,0 +1,21 @@
+# 体检内核边界用例集：每行一个扁平 JSON 对象，相同 case 的行归为一组
+{"id":"b01","case":"self-loop","code":"SL1","name":"自环项","parent":"SL1","row":3,"status":"启用","expect":"自环判成环且环路径长度为1，带源行号"}
+{"id":"b02","case":"mutual-cycle","code":"MC1","name":"互环甲","parent":"MC2","row":4,"status":"启用","expect":"两节点互环，环路径长度为2，两端均带源行号"}
+{"id":"b03","case":"mutual-cycle","code":"MC2","name":"互环乙","parent":"MC1","row":5,"status":"启用","expect":"两节点互环，环路径长度为2，两端均带源行号"}
+{"id":"b04","case":"deep-chain","generate":"chain","count":1200,"prefix":"DC","row":100,"status":"启用","expect":"1200 层深链无环，最大深度≥1000"}
+{"id":"b05","case":"long-chain","generate":"chain","count":20000,"prefix":"LC","row":100,"status":"启用","expect":"20000 节点超长链给出含结果可能不可靠的显式告警"}
+{"id":"b06","case":"cross-source-conflict","code":"XC1","name":"跨源冲突项","parent":"P1","row":10,"source":"a.xlsx","status":"启用","expect":"跨源父级不一致双记且不单方裁定"}
+{"id":"b07","case":"cross-source-conflict","code":"XC1","name":"跨源冲突项","parent":"P2","row":11,"source":"b.xlsx","status":"启用","expect":"跨源父级不一致双记且不单方裁定"}
+{"id":"b08","case":"missing-parent","code":"MP1","name":"孤儿项","parent":"NOPE","row":12,"status":"启用","expect":"父级不在目录内判孤儿"}
+{"id":"b09","case":"duplicate-code","code":"DP1","name":"同码甲","row":13,"status":"启用","expect":"同码重复命中R1"}
+{"id":"b10","case":"duplicate-code","code":"DP1","name":"同码乙","row":14,"status":"启用","expect":"同码重复命中R1"}
+{"id":"b11","case":"disabled-parent","code":"DS0","name":"停用父级","row":15,"status":"停用","expect":"父级状态停用，子项判挂停用"}
+{"id":"b12","case":"disabled-parent","code":"DS1","name":"挂停用子项","parent":"DS0","row":16,"status":"启用","expect":"父级状态停用，子项判挂停用"}
+{"id":"b13","case":"category-mismatch","code":"CM1","name":"类别错挂项","category":"02","official":"010101001","row":17,"status":"启用","expect":"类别码02与官方码前缀01不一致，判类别错挂"}
+{"id":"b14","case":"no-official","code":"NO1","name":"无官方码项","category":"01","official":"","row":18,"status":"启用","expect":"无官方码置not_applicable，不进候选表"}
+{"id":"b15","case":"multi-parent","code":"MP2","name":"多重挂甲","parent":"Q1","row":19,"source":"same.xlsx","status":"启用","expect":"同码挂多个上级，R7经验推断待确认"}
+{"id":"b16","case":"multi-parent","code":"MP2","name":"多重挂乙","parent":"Q2","row":20,"source":"same.xlsx","status":"启用","expect":"同码挂多个上级，R7经验推断待确认"}
+{"id":"b17","case":"unknown-category","code":"UK1","name":"未知类别项","category":"99","official":"010101001","row":21,"status":"启用","expect":"类别码未收录，标unknown并给中文说明"}
+{"id":"b18","case":"no-content","code":"NC1","name":"无内涵声明项","content":"按床日计费","row":22,"status":"启用","expect":"内涵无含包括不含三词，标not_declared"}
+{"id":"b19","case":"root-item","code":"RT1","name":"根节点项","row":23,"status":"启用","expect":"根节点无父级，输出歧义并计入数据质量行，不判定"}
+{"id":"b20","case":"parse-error","code":"PE1","name":"错码项","category":"01","official":"12345","row":24,"status":"启用","expect":"官方码非9位，标parse_error"}

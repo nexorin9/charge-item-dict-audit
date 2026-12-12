@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "change-order-schema.json",
+  "title": "字典调整单出站字段契约",
+  "description": "与 spec.md §2 出站《字典调整单》body 一致；导出 xlsx 表头与回执页数据契约同源。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batch_id",
+    "change_ref",
+    "code",
+    "code_keep",
+    "action",
+    "target_code",
+    "basis_rule",
+    "basis_source",
+    "source_file",
+    "source_row",
+    "operator_confirmed",
+    "submitted_at"
+  ],
+  "properties": {
+    "batch_id": { "type": "string", "minLength": 1, "description": "批次号" },
+    "change_ref": { "type": "string", "description": "调整单业务参照号" },
+    "code": { "type": "string", "minLength": 1, "description": "收费项目码（权威 ID）" },
+    "code_keep": { "type": ["string", "null"], "description": "合并时保留的编码" },
+    "action": {
+      "type": "string",
+      "enum": ["merge", "rename", "disable", "reparent"],
+      "description": "调整动作"
+    },
+    "target_code": { "type": ["string", "null"], "description": "目标编码" },
+    "basis_rule": { "type": "string", "minLength": 1, "description": "依据规则 id" },
+    "basis_source": { "type": "string", "description": "依据条款原文" },
+    "source_file": { "type": "string", "minLength": 1, "description": "来源文件（原文锚点）" },
+    "source_row": { "type": "integer", "minimum": 1, "description": "来源物理行号（1 起）" },
+    "operator_confirmed": {
+      "type": "boolean",
+      "description": "仅人工勾选后置 true；未勾选为 false 时提交被拒"
+    },
+    "submitted_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "提交时间（ISO-8601），草稿态为 null"
+    }
+  },
+  "definitions": {
+    "receiptResponse": {
+      "type": "object",
+      "required": ["receipt_no", "status", "review_url", "accepted_at"],
+      "additionalProperties": true,
+      "properties": {
+        "receipt_no": { "type": "string", "minLength": 1, "description": "回执号" },
+        "status": { "type": "string", "description": "待审状态，期望 pending_review" },
+        "review_url": { "type": "string", "description": "审核地址" },
+        "accepted_at": { "type": "string", "format": "date-time", "description": "受理时间" }
+      }
+    },
+    "receiptPageData": {
+      "type": "object",
+      "required": ["receipt_no", "status", "accepted_at", "review_url", "failure_reason", "dead_letter_entry"],
+      "description": "回执页六字段：前四字段来自出站响应，后两字段来自本地失败与死信记账",
+      "properties": {
+        "receipt_no": { "type": "string" },
+        "status": { "type": "string" },
+        "accepted_at": { "type": "string" },
+        "review_url": { "type": "string" },
+        "failure_reason": { "type": "string" },
+        "dead_letter_entry": { "type": "string" }
+      }
+    }
+  }
+}

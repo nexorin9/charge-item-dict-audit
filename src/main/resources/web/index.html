@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收费项目字典查重系统 · 核查工作台</title>
+<!-- 令牌副本由 scripts/build_tokens.py 从 design-system/default/tokens.json 生成，随 jar 一起打包 -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 图标：Lucide（ISC），固化在 src/main/resources/icons/，此处内联以便随 currentColor 走令牌 -->
+<a class="skip-link" href="#candidate-region">跳到候选表</a>
+
+<header class="app-bar">
+  <div class="app-bar__brand">
+    <span class="app-bar__logo" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M8 5h13"></path><path d="M13 12h8"></path><path d="M13 19h8"></path>
+        <path d="M3 10a2 2 0 0 0 2 2h3"></path><path d="M3 5v12a2 2 0 0 0 2 2h3"></path>
+      </svg>
+    </span>
+    <div>
+      <p class="app-bar__title">收费项目字典查重系统</p>
+      <p class="app-bar__subtitle">财务处 · 收费项目价表字典体检</p>
+    </div>
+  </div>
+
+  <!-- 批次切换：真实批次由 window.DictAuditData.batches 注入，下面是演示回退值 -->
+  <nav class="batch-switch" id="batch-switch" aria-label="批次切换">
+    <button type="button" class="batch-switch__item is-current" data-batch="2026-11">2026-11 价表改版</button>
+    <button type="button" class="batch-switch__item" data-batch="2026-10">2026-10 价表改版</button>
+    <button type="button" class="batch-switch__item" data-batch="2026-09">2026-09 价表改版</button>
+  </nav>
+
+  <div class="app-bar__actions">
+    <span class="status-pill"><span class="status-pill__dot"></span>批次待审核</span>
+    <button type="button" class="btn btn--ghost" id="export-csv">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path>
+      </svg>
+      导出体检表
+    </button>
+    <button type="button" class="btn btn--primary" id="submit-changes" disabled title="尚未勾选任何结论，勾选后才能提交">提交调整单</button>
+  </div>
+</header>
+
+<main class="workbench" id="workbench">
+
+  <!-- 左：体检摘要（≤10 个指标位） -->
+  <aside class="panel summary" aria-labelledby="summary-title">
+    <div class="panel__head">
+      <div>
+        <h2 class="panel__title" id="summary-title">体检摘要</h2>
+        <p class="panel__hint">指标由本批体检结果注入</p>
+      </div>
+    </div>
+    <dl class="metric-grid">
+      <div class="metric"><dt>条目总数</dt><dd data-metric="total">—</dd></div>
+      <div class="metric"><dt>疑似重复候选</dt><dd data-metric="duplicate">—</dd></div>
+      <div class="metric"><dt>同码条目</dt><dd data-metric="sameCode">—</dd></div>
+      <div class="metric"><dt>层级成环</dt><dd data-metric="cycles">—</dd></div>
+      <div class="metric"><dt>挂停用父级</dt><dd data-metric="orphanParent">—</dd></div>
+      <div class="metric"><dt>孤儿条目</dt><dd data-metric="orphan">—</dd></div>
+      <div class="metric"><dt>类别错挂</dt><dd data-metric="categoryMismatch">—</dd></div>
+      <div class="metric"><dt>停用条目</dt><dd data-metric="disabled">—</dd></div>
+      <div class="metric"><dt>最大层级深度</dt><dd data-metric="maxDepth">—</dd></div>
+      <div class="metric"><dt>本批耗时</dt><dd data-metric="durationMs">—</dd></div>
+    </dl>
+  </aside>
+
+  <!-- 中：候选表（主角） -->
+  <section class="panel candidates" id="candidate-region" aria-labelledby="candidate-title">
+    <div class="panel__head">
+      <div>
+        <h2 class="panel__title" id="candidate-title">疑似重复候选</h2>
+        <p class="panel__hint">每条结论都带来源文件与原文行号，可点回目录原行核对</p>
+      </div>
+      <div class="toolbar">
+        <label class="field">
+          <span class="field__label">筛选项目名称或编码</span>
+          <input class="input" type="search" placeholder="输入后回车筛选" id="filter-input">
+        </label>
+        <label class="field">
+          <span class="field__label">结论类型</span>
+          <select class="input input--select" id="filter-type">
+            <option value="">全部类型</option>
+            <option value="R1">R1 同码重复</option>
+            <option value="R2">R2 同名不同码</option>
+            <option value="R3">R3 层级挂错</option>
+            <option value="R4">R4 类别错挂</option>
+            <option value="R5">R5 名称相近</option>
+            <option value="R6">R6 包含关系</option>
+            <option value="R7">R7 无法判定</option>
+            <option value="语义R5">语义 R5</option>
+            <option value="语义R6">语义 R6</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">判定值</span>
+          <select class="input input--select" id="filter-verdict">
+            <option value="">全部判定</option>
+            <option value="duplicate">duplicate 重复</option>
+            <option value="contained">contained 包含</option>
+            <option value="unrelated">unrelated 无关</option>
+            <option value="unknown">unknown 未知</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">批次</span>
+          <select class="input input--select" id="filter-batch">
+            <option value="">全部批次</option>
+            <option value="2026-11">2026-11</option>
+            <option value="2026-10">2026-10</option>
+            <option value="2026-09">2026-09</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">排序</span>
+          <select class="input input--select" id="sort-select">
+            <option value="risk">风险分 · 高到低</option>
+            <option value="risk-asc">风险分 · 低到高</option>
+            <option value="code">收费编码 · 升序</option>
+            <option value="code-desc">收费编码 · 降序</option>
+            <option value="name">项目名称 · 升序</option>
+            <option value="name-desc">项目名称 · 降序</option>
+            <option value="row">原文行号 · 升序</option>
+            <option value="row-desc">原文行号 · 降序</option>
+            <option value="type">结论类型 · 升序</option>
+            <option value="type-desc">结论类型 · 降序</option>
+            <option value="status">状态 · 升序</option>
+            <option value="status-desc">状态 · 降序</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn--secondary" id="rerun-audit">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path>
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path>
+          </svg>
+          重新体检
+        </button>
+      </div>
+    </div>
+
+    <!-- 演示回退提示：注入真实数据后自动隐藏 -->
+    <p class="demo-banner" id="demo-banner" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>
+      </svg>
+      当前为演示占位数据，不是真实体检结论。Java 工作台可在页面加载前设置 window.DictAuditData 并调用 window.DictAuditUI.render(data) 注入真实数据。
+    </p>
+
+    <!-- 批量勾选工具条：语义结论只能逐条人工勾选，批量按钮会跳过 -->
+    <div class="select-bar">
+      <button type="button" class="btn btn--sm" id="select-same">批量勾选同类</button>
+      <button type="button" class="btn btn--sm" id="clear-selected">取消勾选</button>
+      <span class="select-bar__hint" id="select-hint">语义结论需逐条人工勾选，批量按钮不会自动勾选</span>
+    </div>
+
+    <div class="table-wrap" id="table-wrap">
+      <table class="grid" id="candidate-table">
+        <caption class="panel__hint" style="text-align: left; padding: var(--space-2) var(--space-3);">
+          候选结论 · 点表头排序，点行展开依据
+        </caption>
+        <colgroup>
+          <col style="width: 4%"><col style="width: 9%"><col style="width: 14%"><col style="width: 9%">
+          <col style="width: 7%"><col style="width: 5%"><col style="width: 9%"><col style="width: 9%">
+          <col style="width: 9%"><col style="width: 7%"><col style="width: 9%"><col style="width: 9%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" class="col-check">勾选</th>
+            <th scope="col" class="col-code" data-sort="code" tabindex="0" role="button" aria-label="按收费编码排序">收费编码</th>
+            <th scope="col" data-sort="name" tabindex="0" role="button" aria-label="按项目名称排序">项目名称</th>
+            <th scope="col" data-sort="type" tabindex="0" role="button" aria-label="按结论类型排序">判定 <span class="sort-ind" data-sort-ind="type"></span></th>
+            <th scope="col" class="col-num" data-sort="risk" tabindex="0" role="button" aria-label="按风险分排序">风险 <span class="sort-ind" data-sort-ind="risk"></span></th>
+            <th scope="col">规则</th>
+            <th scope="col">依据条款</th>
+            <th scope="col">来源文件</th>
+            <th scope="col" class="col-num" data-sort="row" tabindex="0" role="button" aria-label="按原文行号排序">原文行号 <span class="sort-ind" data-sort-ind="row"></span></th>
+            <th scope="col" data-sort="status" tabindex="0" role="button" aria-label="按状态排序">状态</th>
+            <th scope="col">提交状态</th>
+            <th scope="col" class="col-actions">操作</th>
+          </tr>
+        </thead>
+        <tbody id="candidate-body"></tbody>
+      </table>
+
+      <!-- 加载态：骨架屏 + 阶段提示 -->
+      <div id="loading-state" hidden>
+        <p class="loading-stage" id="loading-stage">正在体检 0 条</p>
+        <table class="grid">
+          <colgroup>
+            <col style="width: 4%"><col style="width: 9%"><col style="width: 14%"><col style="width: 8%">
+            <col style="width: 6%"><col style="width: 5%"><col style="width: 12%"><col style="width: 11%">
+            <col style="width: 7%"><col style="width: 7%"><col style="width: 9%"><col style="width: 8%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="col-check">勾选</th>
+              <th scope="col" class="col-code">收费编码</th>
+              <th scope="col">项目名称</th>
+              <th scope="col">判定</th>
+              <th scope="col" class="col-num">风险</th>
+              <th scope="col">规则</th>
+              <th scope="col">依据条款</th>
+              <th scope="col">来源文件</th>
+              <th scope="col" class="col-num">原文行号</th>
+              <th scope="col">状态</th>
+              <th scope="col">提交状态</th>
+              <th scope="col" class="col-actions">操作</th>
+            </tr>
+          </thead>
+          <tbody id="loading-body"></tbody>
+        </table>
+      </div>
+
+      <!-- 空态：给下一步动作 -->
+      <div class="state-card" id="empty-state" hidden>
+        <span class="state-card__icon" aria-hidden="true">
+          <svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>
+          </svg>
+        </span>
+        <p class="state-card__title">这一版价表没有命中疑似重复</p>
+        <p class="state-card__desc">当前筛选条件下没有结论。可以把价表文件放进 dict-inbox/ 后重新体检，或直接拉取本院字典再查一次。</p>
+        <div class="state-card__actions">
+          <button type="button" class="btn" id="fetch-dict">拉本院字典</button>
+          <button type="button" class="btn btn--ghost" id="empty-rerun">重新体检</button>
+        </div>
+      </div>
+
+      <!-- 错态：哪个文件 / 哪一列 / 为什么 / 错误码 -->
+      <div class="error-card" id="error-state" hidden>
+        <span class="error-card__icon" aria-hidden="true">
+          <svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line>
+          </svg>
+        </span>
+        <div class="error-card__body">
+          <span class="error-card__code" id="error-code">E-READ-002</span>
+          <p class="error-card__title" id="error-title">价表读取失败</p>
+          <p class="error-card__desc" id="error-desc">第 3 行缺「项目编码」列，无法确定收费项目编码。请改用 HIS 导出的标准模板后重试。</p>
+          <div class="error-card__actions">
+            <button type="button" class="btn btn--sm" id="retry-load">换文件重试</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pager" id="pager">
+      <span id="pager-summary">共 0 条 · 第 0 / 0 页</span>
+      <div class="pager__nav">
+        <button type="button" class="btn btn--sm" id="prev-page">上一页</button>
+        <span class="pager__page" id="page-indicator">0 / 0</span>
+        <button type="button" class="btn btn--sm" id="next-page">下一页</button>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <span class="action-bar__count" id="checked-count">已勾选 0 条</span>
+      <span class="action-bar__hint" id="action-hint">提交后进入 HIS 待审核，本工具不直接改字典</span>
+    </div>
+  </section>
+
+  <!-- 右：证据抽屉（6 个事实位）；窄屏为浮层，默认收起，点行才滑出 -->
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside class="panel drawer" id="evidence-drawer" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <div>
+        <h2 class="panel__title" id="drawer-title">证据抽屉</h2>
+        <p class="panel__hint">选中一条候选看它的原文与依据</p>
+      </div>
+      <button type="button" class="icon-btn" id="close-drawer" aria-label="收起证据抽屉">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <div class="fact">
+        <span class="fact__label">收费编码与项目名称</span>
+        <span class="fact__value fact__value--mono fact__value--placeholder" id="fact-code-name">—</span>
+      </div>
+      <div class="fact">
+        <span class="fact__label">
+          两条候选原文行
+          <button type="button" class="btn--text" data-copy="fact-rows">复制</button>
+        </span>
+        <div class="fact__value fact__value--placeholder" id="fact-rows">—</div>
+      </div>
+      <div class="fact">
+        <span class="fact__label">
+          项目内涵与类别码
+          <button type="button" class="btn--text" data-copy="fact-content">复制</button>
+        </span>
+        <span class="fact__value fact__value--placeholder" id="fact-content">—</span>
+      </div>
+      <div class="fact">
+        <span class="fact__label">
+          依据条款
+          <button type="button" class="btn--text" data-copy="fact-basis">复制</button>
+        </span>
+        <span class="fact__value fact__quote fact__value--placeholder" id="fact-basis">—</span>
+      </div>
+      <div class="fact">
+        <span class="fact__label">
+          规则 id 与版本
+          <button type="button" class="btn--text" data-copy="fact-rule">复制</button>
+        </span>
+        <span class="fact__value fact__value--mono fact__value--placeholder" id="fact-rule">—</span>
+      </div>
+      <div class="fact">
+        <span class="fact__label">状态与提交状态</span>
+        <span class="fact__value fact__value--placeholder" id="fact-status">—</span>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- 提交回执页：同一 SPA 内与工作台切换（独立于 workbench，避免被一并隐藏） -->
+<section class="receipt-view" id="receipt-view" aria-labelledby="receipt-title" hidden>
+  <div class="receipt-view__head">
+    <div>
+      <h2 class="panel__title" id="receipt-title">提交回执</h2>
+      <p class="panel__hint">提交只进入 HIS 待审核，本工具不直接改字典</p>
+    </div>
+    <button type="button" class="btn" id="back-to-workbench">返回工作台</button>
+  </div>
+  <div class="receipt-card">
+    <p class="receipt-card__status" id="receipt-status">待审核</p>
+    <dl class="receipt-list">
+      <div class="receipt-list__item"><dt>回执号</dt><dd class="fact__value--mono" id="receipt-id">—</dd></div>
+      <div class="receipt-list__item"><dt>受理时间</dt><dd id="receipt-time">—</dd></div>
+      <div class="receipt-list__item"><dt>审核地址</dt><dd id="receipt-url">—</dd></div>
+      <div class="receipt-list__item"><dt>提交条数</dt><dd id="receipt-count">—</dd></div>
+    </dl>
+    <div class="receipt-actions">
+      <button type="button" class="btn btn--sm" id="receipt-replay">重放失败条目</button>
+      <button type="button" class="btn btn--sm" id="receipt-effective" disabled title="待审核状态的回执不能直接标记生效，须经 HIS 审核通过">标记生效</button>
+    </div>
+  </div>
+  <p class="receipt-reject" id="receipt-reject" hidden></p>
+  <div class="receipt-failed">
+    <h3 class="receipt-failed__title">失败条目与死信入口</h3>
+    <ul class="receipt-failed__list" id="receipt-failed-list">
+      <li class="receipt-failed__empty">本次提交没有失败条目</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 只读原文片段视图：点依据抽屉里的原文行号打开 -->
+<dialog class="excerpt-dialog" id="excerpt-dialog" aria-labelledby="excerpt-title">
+  <div class="excerpt-dialog__head">
+    <h2 class="panel__title" id="excerpt-title">原文片段（只读）</h2>
+    <button type="button" class="icon-btn" id="close-excerpt" aria-label="关闭原文片段">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="excerpt-dialog__body">
+    <div class="excerpt-fact"><span class="fact__label">来源文件</span><span class="fact__value fact__value--mono" id="excerpt-file">—</span></div>
+    <div class="excerpt-fact"><span class="fact__label">原文行号</span><span class="fact__value fact__value--mono" id="excerpt-line">—</span></div>
+    <div class="excerpt-fact"><span class="fact__label">原文片段</span><span class="fact__value" id="excerpt-text">—</span></div>
+  </div>
+</dialog>
+
+<!-- 七态样例：证明每一种状态都落到具体令牌取值上 -->
+<section class="states" aria-labelledby="states-title">
+  <div class="states__inner">
+    <div class="states__head">
+      <div>
+        <h2 class="panel__title" id="states-title">七态样例</h2>
+        <p class="panel__hint">默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错，各态文案走院内说法</p>
+      </div>
+      <div class="mode-switch" id="mode-switch" role="group" aria-label="表格状态演示">
+        <button type="button" class="mode-switch__item is-current" data-mode="data">满数据</button>
+        <button type="button" class="mode-switch__item" data-mode="loading">加载中</button>
+        <button type="button" class="mode-switch__item" data-mode="empty">空态</button>
+        <button type="button" class="mode-switch__item" data-mode="error">错态</button>
+      </div>
+    </div>
+
+    <div class="states__grid">
+      <div class="state-cell">
+        <p class="state-cell__name">按钮四态</p>
+        <p class="state-cell__desc">按下位移 1px（--dur-1），焦点环 2px + 2px 偏移</p>
+        <div class="state-cell__row">
+          <button type="button" class="btn">默认</button>
+          <button type="button" class="btn is-hover">悬停</button>
+          <button type="button" class="btn is-active">按下</button>
+          <button type="button" class="btn is-focus">焦点可见</button>
+        </div>
+      </div>
+
+      <div class="state-cell">
+        <p class="state-cell__name">禁用与加载</p>
+        <p class="state-cell__desc">未勾选时「提交调整单」禁用；跑体检时候选表出骨架行</p>
+        <div class="state-cell__row">
+          <button type="button" class="btn" disabled>提交调整单</button>
+          <button type="button" class="btn is-loading">
+            <svg class="icon spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+            </svg>
+            体检中
+          </button>
+        </div>
+      </div>
+
+      <div class="state-cell">
+        <p class="state-cell__name">输入框两态</p>
+        <p class="state-cell__desc">错误态红框 + 就近说明，写清错在哪、怎么改</p>
+        <label class="field">
+          <span class="field__label">筛选项目名称或编码</span>
+          <input class="input" type="text" value="样例项目 12" aria-invalid="true" aria-describedby="sample-field-error">
+        </label>
+        <span class="field__error" id="sample-field-error">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line>
+          </svg>
+          编码只接受院内 12 位编码，不支持按项目名称筛选
+        </span>
+      </div>
+
+      <div class="state-cell">
+        <p class="state-cell__name">表格行两态</p>
+        <p class="state-cell__desc">悬停浅灰、选中靛蓝底，行高 36px</p>
+        <table class="grid grid--sample">
+          <colgroup><col style="width: 30%"><col style="width: 40%"><col style="width: 30%"></colgroup>
+          <thead><tr><th scope="col">编码</th><th scope="col">项目名称</th><th scope="col" class="col-num">原文行号</th></tr></thead>
+          <tbody>
+            <tr class="row-hover"><td class="col-code">DEMO-0011</td><td>样例项目 011 · 检查</td><td class="col-num">11</td></tr>
+            <tr class="row-selected"><td class="col-code">DEMO-0012</td><td>样例项目 012 · 检验</td><td class="col-num">12</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="state-cell">
+        <p class="state-cell__name">加载骨架屏</p>
+        <p class="state-cell__desc">占位块代替表格内容，不用整页转圈</p>
+        <div class="state-cell__row" style="display: grid; gap: var(--space-2);">
+          <div class="skeleton skeleton--code"></div>
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--short"></div>
+        </div>
+      </div>
+
+      <div class="state-cell">
+        <p class="state-cell__name">空态卡与错态卡</p>
+        <p class="state-cell__desc">空态给下一步动作；错态给错误码 + 重试</p>
+        <div class="state-card" style="padding: var(--space-4);">
+          <p class="state-card__title" style="font-size: var(--text-base);">这一版价表没有命中疑似重复</p>
+          <p class="state-card__desc">可导出体检表留档。</p>
+        </div>
+        <div class="error-card" style="margin: 0;">
+          <span class="error-card__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line>
+            </svg>
+          </span>
+          <div class="error-card__body">
+            <span class="error-card__code">E-READ-002</span>
+            <p class="error-card__desc">第 3 行缺「项目编码」列</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

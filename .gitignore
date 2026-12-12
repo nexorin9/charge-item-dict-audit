@@ -1,0 +1,40 @@
+# 运行时数据与本地状态
+out/
+data/
+logs/
+*.db
+*.db-journal
+*.db-wal
+
+# 环境变量与凭据（凭据只从环境变量读，文件里不留）
+.env
+.env.local
+config.properties
+secrets/
+
+# 构建产物
+target/
+dist/
+build/
+coverage/
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 临时文件
+*.log
+*.tmp
+*.temp
+*~
+
+# round 元数据（不属于产品发布内容）
+score.json
+progress.txt
+
+# 注意：qrcode.jpg 是 README 关注区块引用的图片，禁止排除

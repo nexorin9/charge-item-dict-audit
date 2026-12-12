@@ -1,0 +1,44 @@
+=== 收费项目字典查重系统 · 真实终端会话（脱敏）===
+$ ./verify.sh
+== 1/4 构建 ==
+== 2/4 跑一次端到端体检 ==
+价表目录体检完成
+  目录条目：10 条
+  命中结论：4 条
+  结论表：out/audit.csv
+  体检表：out/metrics.csv
+  提示：跳过空行 1 行
+  提示：跳过重复表头行 1 行
+  提示：失败行 1 行（详见取数失败清单）
+  失败行：第 14 行缺少「项目编码」，该行未计入目录条目
+  样例（前 3 条）：
+    [duplicate] 010101001 一般诊察费 ← price_table_sample.xlsx:3 依据 R1
+    [duplicate] 010101001 一般诊察费(普通门诊) ← price_table_sample.xlsx:4 依据 R1
+    [duplicate] 020201001 血常规检验 ← price_table_sample.xlsx:6 依据 R1
+== 3/4 校验产物 ==
+产物校验通过：结论表 BOM + 七列表头，体检表三列表头
+== 4/4 金标准回归（若报告已生成则校验三数达门槛）==
+precision=1.0 recall=1.0 拒判率=0.2 门槛=通过
+verify.sh 全部通过
+
+$ cat reports/gold-matrix.md | head -20
+# 金标准对拍：混淆矩阵与三数
+
+> 判定器：**确定性离线替身** `OfflineDeterministicJudge`（本环境无真实模型凭证）。线上唯一模型出口为 `OpenAiCompatibleModelGateway`，本报告三数不代表线上模型指标。
+
+- 样本数：60
+- precision：1.0000（门槛 ≥ 0.9）
+- recall：1.0000（门槛 ≥ 0.85）
+- 拒判率：0.2000（门槛 ≥ 0.15）
+- 门槛判定：**通过**；逐例完全一致 60 例
+
+口径：positive = duplicate|contained；unknown 计入拒判率且不计错判。
+
+## 混淆矩阵（行=期望，列=实际）
+
+| 期望 \ 实际 | duplicate | contained | unrelated | unknown |
+|---|---:|---:|---:|---:|
+|duplicate|15|0|0|0|
+|contained|0|15|0|0|
+|unrelated|0|0|18|0|
+|unknown|0|0|0|12|

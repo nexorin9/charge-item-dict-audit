@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收费项目字典查重系统 · 设计令牌速查</title>
+<link rel="stylesheet" href="default/tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+
+<header class="page-head"><div class="page-head-main"><h1>收费项目字典查重系统 · 设计令牌速查</h1><p class="lead">本页由 <code>scripts/build_preview.py</code> 从 <code>design-system/default/tokens.json</code> 生成。色块取自真实令牌值，图标取自 <code>src/main/resources/icons/</code> 固化的 Lucide SVG（ISC）。</p></div><span class="badge">令牌先行 · 一屏一个主角 · 七态齐备</span></header>
+<section class="block"><h2>色彩</h2>
+<h3 class="group-title">底色</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-bg-page);"></div><div class="swatch-body"><code class="swatch-name">--color-bg-page</code><code class="swatch-value">#F7F8F8</code><span class="swatch-desc">页面底色，比纯白柔和</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-bg-card);"></div><div class="swatch-body"><code class="swatch-name">--color-bg-card</code><code class="swatch-value">#FFFFFF</code><span class="swatch-desc">卡片底色</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-bg-subtle);"></div><div class="swatch-body"><code class="swatch-name">--color-bg-subtle</code><code class="swatch-value">#F1F4F5</code><span class="swatch-desc">表头、次级区块底色</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-bg-muted);"></div><div class="swatch-body"><code class="swatch-name">--color-bg-muted</code><code class="swatch-value">#E9EDEF</code><span class="swatch-desc">分隔填充、禁用底色</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-bg-inverse);"></div><div class="swatch-body"><code class="swatch-name">--color-bg-inverse</code><code class="swatch-value">#1A1F24</code><span class="swatch-desc">反色底（托盘气泡）</span></div></div>
+</div>
+<h3 class="group-title">文字</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-text-primary);"></div><div class="swatch-body"><code class="swatch-name">--color-text-primary</code><code class="swatch-value">#1A1F24</code><span class="swatch-desc">正文，不用纯黑</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-text-secondary);"></div><div class="swatch-body"><code class="swatch-name">--color-text-secondary</code><code class="swatch-value">#5B6670</code><span class="swatch-desc">说明、时间、来源</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-text-placeholder);"></div><div class="swatch-body"><code class="swatch-name">--color-text-placeholder</code><code class="swatch-value">#98A2AC</code><span class="swatch-desc">仅 placeholder 与禁用态</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-text-inverse);"></div><div class="swatch-body"><code class="swatch-name">--color-text-inverse</code><code class="swatch-value">#FFFFFF</code><span class="swatch-desc">深底上的文字</span></div></div>
+</div>
+<h3 class="group-title">描边</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-border-default);"></div><div class="swatch-body"><code class="swatch-name">--color-border-default</code><code class="swatch-value">#E3E7EA</code><span class="swatch-desc">1px 分隔线</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-border-strong);"></div><div class="swatch-body"><code class="swatch-name">--color-border-strong</code><code class="swatch-value">#CFD6DA</code><span class="swatch-desc">输入框、强调分隔</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-border-focus);"></div><div class="swatch-body"><code class="swatch-name">--color-border-focus</code><code class="swatch-value">#2B3972</code><span class="swatch-desc">聚焦描边</span></div></div>
+</div>
+<h3 class="group-title">主色（财务场景低饱和靛蓝）</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-primary-base);"></div><div class="swatch-body"><code class="swatch-name">--color-primary-base</code><code class="swatch-value">#3C4C8C</code><span class="swatch-desc">财务场景低饱和靛蓝，主按钮 / 选中态 / 关键数据</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-primary-hover);"></div><div class="swatch-body"><code class="swatch-name">--color-primary-hover</code><code class="swatch-value">#334380</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-primary-active);"></div><div class="swatch-body"><code class="swatch-name">--color-primary-active</code><code class="swatch-value">#2B3972</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-primary-subtle);"></div><div class="swatch-body"><code class="swatch-name">--color-primary-subtle</code><code class="swatch-value">#EDF0F8</code><span class="swatch-desc">选中行底色、浅底标签</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-primary-border);"></div><div class="swatch-body"><code class="swatch-name">--color-primary-border</code><code class="swatch-value">#B9C3DF</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-primary-on);"></div><div class="swatch-body"><code class="swatch-name">--color-primary-on</code><code class="swatch-value">#FFFFFF</code><span class="swatch-desc"></span></div></div>
+</div>
+<h3 class="group-title">危险</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-danger-base);"></div><div class="swatch-body"><code class="swatch-name">--color-danger-base</code><code class="swatch-value">#B42318</code><span class="swatch-desc">违规、失败、必须处理</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-danger-subtle);"></div><div class="swatch-body"><code class="swatch-name">--color-danger-subtle</code><code class="swatch-value">#FEF3F2</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-danger-border);"></div><div class="swatch-body"><code class="swatch-name">--color-danger-border</code><code class="swatch-value">#FDA29B</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-danger-on);"></div><div class="swatch-body"><code class="swatch-name">--color-danger-on</code><code class="swatch-value">#FFFFFF</code><span class="swatch-desc"></span></div></div>
+</div>
+<h3 class="group-title">警告 / 待确认</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-warning-base);"></div><div class="swatch-body"><code class="swatch-name">--color-warning-base</code><code class="swatch-value">#B54708</code><span class="swatch-desc">待确认、临界</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-warning-subtle);"></div><div class="swatch-body"><code class="swatch-name">--color-warning-subtle</code><code class="swatch-value">#FFFAEB</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-warning-border);"></div><div class="swatch-body"><code class="swatch-name">--color-warning-border</code><code class="swatch-value">#FEC84B</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-warning-on);"></div><div class="swatch-body"><code class="swatch-name">--color-warning-on</code><code class="swatch-value">#FFFFFF</code><span class="swatch-desc"></span></div></div>
+</div>
+<h3 class="group-title">成功 / 已闭环</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-success-base);"></div><div class="swatch-body"><code class="swatch-name">--color-success-base</code><code class="swatch-value">#067647</code><span class="swatch-desc">通过、已闭环</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-success-subtle);"></div><div class="swatch-body"><code class="swatch-name">--color-success-subtle</code><code class="swatch-value">#ECFDF3</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-success-border);"></div><div class="swatch-body"><code class="swatch-name">--color-success-border</code><code class="swatch-value">#A6F4C5</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-success-on);"></div><div class="swatch-body"><code class="swatch-name">--color-success-on</code><code class="swatch-value">#FFFFFF</code><span class="swatch-desc"></span></div></div>
+</div>
+<h3 class="group-title">信息</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-info-base);"></div><div class="swatch-body"><code class="swatch-name">--color-info-base</code><code class="swatch-value">#175CD3</code><span class="swatch-desc">提示、说明</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-info-subtle);"></div><div class="swatch-body"><code class="swatch-name">--color-info-subtle</code><code class="swatch-value">#EFF8FF</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-info-border);"></div><div class="swatch-body"><code class="swatch-name">--color-info-border</code><code class="swatch-value">#B2DDFF</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-info-on);"></div><div class="swatch-body"><code class="swatch-name">--color-info-on</code><code class="swatch-value">#FFFFFF</code><span class="swatch-desc"></span></div></div>
+</div>
+<h3 class="group-title">表格行态</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-row-hover);"></div><div class="swatch-body"><code class="swatch-name">--color-row-hover</code><code class="swatch-value">#F4F6F7</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-row-selected);"></div><div class="swatch-body"><code class="swatch-name">--color-row-selected</code><code class="swatch-value">#EDF0F8</code><span class="swatch-desc"></span></div></div>
+</div>
+<h3 class="group-title">图表分组色</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-chart-1);"></div><div class="swatch-body"><code class="swatch-name">--color-chart-1</code><code class="swatch-value">#3C4C8C</code><span class="swatch-desc">差异分组分布条，附文字标签</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-chart-2);"></div><div class="swatch-body"><code class="swatch-name">--color-chart-2</code><code class="swatch-value">#175CD3</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-chart-3);"></div><div class="swatch-body"><code class="swatch-name">--color-chart-3</code><code class="swatch-value">#B54708</code><span class="swatch-desc"></span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-chart-4);"></div><div class="swatch-body"><code class="swatch-name">--color-chart-4</code><code class="swatch-value">#067647</code><span class="swatch-desc"></span></div></div>
+</div>
+<h3 class="group-title">其他</h3>
+<div class="swatch-grid">
+<div class="swatch"><div class="chip" style="background: var(--color-overlay);"></div><div class="swatch-body"><code class="swatch-name">--color-overlay</code><code class="swatch-value">rgba(26, 31, 36, 0.45)</code><span class="swatch-desc">模态遮罩</span></div></div>
+<div class="swatch"><div class="chip" style="background: var(--color-ring);"></div><div class="swatch-body"><code class="swatch-name">--color-ring</code><code class="swatch-value">#2B3972</code><span class="swatch-desc">焦点环颜色，主色加深一档</span></div></div>
+</div>
+</section>
+<section class="block"><h2>字号阶梯</h2>
+<div class="type-list">
+<div class="type-row"><span class="type-tag">--text-2xs</span><span class="type-sample" style="font-size: var(--text-2xs)">收费项目字典体检</span><span class="type-meta">0.6875rem · 11px 辅助标记、单位、轴标签</span></div>
+<div class="type-row"><span class="type-tag">--text-xs</span><span class="type-sample" style="font-size: var(--text-xs)">收费项目字典体检</span><span class="type-meta">0.75rem · 12px 表头、辅助说明、标签</span></div>
+<div class="type-row"><span class="type-tag">--text-sm</span><span class="type-sample" style="font-size: var(--text-sm)">收费项目字典体检</span><span class="type-meta">0.8125rem · 13px 表格正文、紧凑列表</span></div>
+<div class="type-row"><span class="type-tag">--text-base</span><span class="type-sample" style="font-size: var(--text-base)">收费项目字典体检</span><span class="type-meta">0.875rem · 14px 正文、表单、按钮</span></div>
+<div class="type-row"><span class="type-tag">--text-lg</span><span class="type-sample" style="font-size: var(--text-lg)">收费项目字典体检</span><span class="type-meta">1rem · 16px 区块标题、强调正文</span></div>
+<div class="type-row"><span class="type-tag">--text-xl</span><span class="type-sample" style="font-size: var(--text-xl)">收费项目字典体检</span><span class="type-meta">1.25rem · 20px 页面内小节标题</span></div>
+<div class="type-row"><span class="type-tag">--text-2xl</span><span class="type-sample" style="font-size: var(--text-2xl)">收费项目字典体检</span><span class="type-meta">1.5rem · 24px 页面主标题</span></div>
+<div class="type-row"><span class="type-tag">--text-3xl</span><span class="type-sample" style="font-size: var(--text-3xl)">收费项目字典体检</span><span class="type-meta">1.625rem · 26px 概览数字</span></div>
+<div class="type-row"><span class="type-tag">--text-4xl</span><span class="type-sample" style="font-size: var(--text-4xl)">收费项目字典体检</span><span class="type-meta">2rem · 32px 大屏标题</span></div>
+</div></section>
+<section class="block"><h2>间距栅格（4 基数 / 8 主格）</h2>
+<div class="space-list">
+<div class="space-row"><span class="type-tag">--space-1</span><span class="space-bar" style="width: var(--space-1)"></span><span class="type-meta">0.25rem · 4px 图标与文字间距</span></div>
+<div class="space-row"><span class="type-tag">--space-2</span><span class="space-bar" style="width: var(--space-2)"></span><span class="type-meta">0.5rem · 8px 相邻控件、紧凑单元格</span></div>
+<div class="space-row"><span class="type-tag">--space-3</span><span class="space-bar" style="width: var(--space-3)"></span><span class="type-meta">0.75rem · 12px 表单行内间距</span></div>
+<div class="space-row"><span class="type-tag">--space-4</span><span class="space-bar" style="width: var(--space-4)"></span><span class="type-meta">1rem · 16px 卡片内边距、区块间距</span></div>
+<div class="space-row"><span class="type-tag">--space-5</span><span class="space-bar" style="width: var(--space-5)"></span><span class="type-meta">1.25rem · 20px 宽松内边距、页面边距</span></div>
+<div class="space-row"><span class="type-tag">--space-6</span><span class="space-bar" style="width: var(--space-6)"></span><span class="type-meta">1.5rem · 24px 区块之间</span></div>
+<div class="space-row"><span class="type-tag">--space-8</span><span class="space-bar" style="width: var(--space-8)"></span><span class="type-meta">2rem · 32px 大区块之间</span></div>
+<div class="space-row"><span class="type-tag">--space-10</span><span class="space-bar" style="width: var(--space-10)"></span><span class="type-meta">2.5rem · 40px 页面顶部留白</span></div>
+</div></section>
+<section class="block"><h2>圆角与阴影</h2><div class="two-col">
+<div class="card"><h4>圆角</h4><div class="radius-list">
+<div class="radius-row"><span class="radius-box" style="border-radius: var(--radius-sm)"></span><span class="type-tag">--radius-sm</span><span class="type-meta">4px · 标签、输入框</span></div>
+<div class="radius-row"><span class="radius-box" style="border-radius: var(--radius-md)"></span><span class="type-tag">--radius-md</span><span class="type-meta">6px · 按钮、卡片，默认圆角</span></div>
+<div class="radius-row"><span class="radius-box" style="border-radius: var(--radius-lg)"></span><span class="type-tag">--radius-lg</span><span class="type-meta">10px · 弹层、模态</span></div>
+<div class="radius-row"><span class="radius-box" style="border-radius: var(--radius-full)"></span><span class="type-tag">--radius-full</span><span class="type-meta">999px · 状态圆点、头像</span></div>
+</div></div>
+<div class="card"><h4>阴影（三级：卡片 / 弹层 / 模态）</h4><div class="radius-list">
+<div class="radius-row"><span class="shadow-box" style="box-shadow: var(--shadow-1)"></span><span class="type-tag">--shadow-1</span><span class="type-meta">0 1px 2px rgba(26, 31, 36, 0.04), 0 0 0 1px rgba(26, 31, 36, 0.02) · 卡片</span></div>
+<div class="radius-row"><span class="shadow-box" style="box-shadow: var(--shadow-2)"></span><span class="type-tag">--shadow-2</span><span class="type-meta">0 4px 10px rgba(26, 31, 36, 0.08), 0 0 0 1px rgba(26, 31, 36, 0.03) · 弹层、下拉</span></div>
+<div class="radius-row"><span class="shadow-box" style="box-shadow: var(--shadow-3)"></span><span class="type-tag">--shadow-3</span><span class="type-meta">0 12px 28px rgba(26, 31, 36, 0.12), 0 0 0 1px rgba(26, 31, 36, 0.04) · 模态、证据抽屉</span></div>
+</div></div></div></section>
+<section class="block"><h2>动效（只三处，其余保持静态）</h2><div class="two-col">
+<div class="card"><h4>时长</h4><div class="radius-list">
+<div class="radius-row"><span class="dur-bar" style="width: var(--dur-1)"></span><span class="type-tag">--dur-1</span><span class="type-meta">120ms · 按钮按下、勾选、开关</span></div>
+<div class="radius-row"><span class="dur-bar" style="width: var(--dur-2)"></span><span class="type-tag">--dur-2</span><span class="type-meta">180ms · 悬停、展开、tooltip</span></div>
+<div class="radius-row"><span class="dur-bar" style="width: var(--dur-3)"></span><span class="type-tag">--dur-3</span><span class="type-meta">240ms · 面板、抽屉、弹窗</span></div>
+<div class="radius-row"><span class="dur-bar" style="width: var(--dur-4)"></span><span class="type-tag">--dur-4</span><span class="type-meta">320ms · 批次切换、视图过渡</span></div>
+</div></div>
+<div class="card"><h4>缓动</h4><div class="radius-list">
+<div class="radius-row"><span class="ease-dot" style="background: var(--color-primary-base)"></span><span class="type-tag">--ease-in</span><span class="type-meta">cubic-bezier(0.4, 0, 1, 1) · 出场</span></div>
+<div class="radius-row"><span class="ease-dot" style="background: var(--color-primary-base)"></span><span class="type-tag">--ease-out</span><span class="type-meta">cubic-bezier(0.2, 0.8, 0.2, 1) · 入场</span></div>
+<div class="radius-row"><span class="ease-dot" style="background: var(--color-primary-base)"></span><span class="type-tag">--ease-inout</span><span class="type-meta">ease-in-out · 位移</span></div>
+</div></div></div></section>
+<section class="block"><h2>图标集（Lucide · ISC · 禁 emoji）</h2>
+<p class="note">共 28 个固化 SVG，<code>stroke="currentColor"</code>，颜色随令牌走，SVG 内无色值字面量。</p>
+<div class="icon-grid">
+<figure class="icon-cell"><img src="../src/main/resources/icons/book-open.svg" alt="book-open" width="20" height="20"><figcaption><code>book-open</code><span>官方价格目录对照</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/chevron-down.svg" alt="chevron-down" width="20" height="20"><figcaption><code>chevron-down</code><span>展开分组</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/chevron-right.svg" alt="chevron-right" width="20" height="20"><figcaption><code>chevron-right</code><span>折叠分组</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/circle-alert.svg" alt="circle-alert" width="20" height="20"><figcaption><code>circle-alert</code><span>错误态</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/circle-check.svg" alt="circle-check" width="20" height="20"><figcaption><code>circle-check</code><span>已确认 / 通过</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/circle-x.svg" alt="circle-x" width="20" height="20"><figcaption><code>circle-x</code><span>空态 / 无结果</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/copy.svg" alt="copy" width="20" height="20"><figcaption><code>copy</code><span>复制行号</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/database.svg" alt="database" width="20" height="20"><figcaption><code>database</code><span>只读数据库视图取数</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/download.svg" alt="download" width="20" height="20"><figcaption><code>download</code><span>导出台账</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/file-check-2.svg" alt="file-check-2" width="20" height="20"><figcaption><code>file-check-2</code><span>字典调整单</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/file-text.svg" alt="file-text" width="20" height="20"><figcaption><code>file-text</code><span>价表文件与原文行</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/filter.svg" alt="filter" width="20" height="20"><figcaption><code>filter</code><span>筛选候选</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/folder-open.svg" alt="folder-open" width="20" height="20"><figcaption><code>folder-open</code><span>文件投递取数</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/git-branch.svg" alt="git-branch" width="20" height="20"><figcaption><code>git-branch</code><span>父子层级关系</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/history.svg" alt="history" width="20" height="20"><figcaption><code>history</code><span>批次历史</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/info.svg" alt="info" width="20" height="20"><figcaption><code>info</code><span>依据说明</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/list-checks.svg" alt="list-checks" width="20" height="20"><figcaption><code>list-checks</code><span>疑似重复候选清单</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/list-tree.svg" alt="list-tree" width="20" height="20"><figcaption><code>list-tree</code><span>层级挂接树</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/loader-circle.svg" alt="loader-circle" width="20" height="20"><figcaption><code>loader-circle</code><span>加载中</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/network.svg" alt="network" width="20" height="20"><figcaption><code>network</code><span>目录本体图</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/plug.svg" alt="plug" width="20" height="20"><figcaption><code>plug</code><span>院内正式接口取数</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/refresh-cw.svg" alt="refresh-cw" width="20" height="20"><figcaption><code>refresh-cw</code><span>重跑体检</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/rows-3.svg" alt="rows-3" width="20" height="20"><figcaption><code>rows-3</code><span>表格视图</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/scan-search.svg" alt="scan-search" width="20" height="20"><figcaption><code>scan-search</code><span>体检扫描（跑一次价表体检）</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/send.svg" alt="send" width="20" height="20"><figcaption><code>send</code><span>提交调整单</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/shield-check.svg" alt="shield-check" width="20" height="20"><figcaption><code>shield-check</code><span>依据条款核对</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/triangle-alert.svg" alt="triangle-alert" width="20" height="20"><figcaption><code>triangle-alert</code><span>疑似重复 / 待确认告警</span></figcaption></figure>
+<figure class="icon-cell"><img src="../src/main/resources/icons/undo-2.svg" alt="undo-2" width="20" height="20"><figcaption><code>undo-2</code><span>撤回勾选</span></figcaption></figure>
+</div></section>
+<section class="block"><h2>七态齐备</h2><p class="note">默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错。核查类产品真实场景是「数据脏、网络抖、用户点错」，只做默认态等于只做了演示。</p><div class="two-col"><div class="card"><h4>按钮</h4><div class="demo-row"><button class="btn btn-primary" type="button">提交调整单</button><button class="btn btn-primary is-hover" type="button">悬停</button><button class="btn btn-primary is-active" type="button">按下</button><button class="btn btn-primary is-focus" type="button">焦点可见</button><button class="btn btn-primary" type="button" disabled>禁用</button><button class="btn btn-primary is-loading" type="button">加载中</button></div></div><div class="card"><h4>输入框</h4><label class="field"><span class="field-label">价表文件</span><input class="input" type="text" value="2026版价表_v3.xlsx" readonly></label><label class="field is-error"><span class="field-label">官方项目编码</span><input class="input" type="text" value="09010100" aria-invalid="true"><span class="field-error">编码不足 9 位，请核对「项目编码」列</span></label></div></div><div class="two-col"><div class="card"><h4>表格行态</h4><table class="demo-table"><thead><tr><th>编码</th><th>项目名称</th><th>结论</th><th class="num">行号</th></tr></thead><tbody><tr><td class="mono">ZL01010100</td><td>静脉采血</td><td><span class="tag tag-warning">疑似重复</span></td><td class="num">128</td></tr><tr class="is-selected"><td class="mono">ZL01010200</td><td>静脉采血（另开）</td><td><span class="tag tag-success">已确认</span></td><td class="num">131</td></tr><tr><td class="mono">ZL01020100</td><td>粪便常规检查</td><td><span class="tag tag-danger">层级成环</span></td><td class="num">204</td></tr></tbody></table></div><div class="card"><h4>空态与错态</h4><div class="state-card"><img src="../src/main/resources/icons/circle-x.svg" alt="" width="20" height="20"><div><strong>这一版价表没有命中疑似重复</strong><p>共核对 1842 个收费项目，同码、层级挂错均未命中。</p><button class="btn btn-secondary" type="button">导出体检表</button></div></div><div class="state-card is-error"><img src="../src/main/resources/icons/circle-alert.svg" alt="" width="20" height="20"><div><strong>价表读取失败</strong><p>第 3 行缺「项目编码」列，无法判定编码是否重复。</p><button class="btn btn-secondary" type="button">换文件重试</button></div></div></div></div></section>
+<footer class="page-foot">生成自 design-system/default/tokens.json · 图标来自 Lucide（ISC）· 硬约束 uis/UI_BASELINE.md</footer>
+</body>
+</html>

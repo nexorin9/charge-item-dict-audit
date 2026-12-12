@@ -1,0 +1,4 @@
+﻿code,name,verdict,basis_rule,basis_clause,basis_text,source_file,source_row
+N1,项目N1,duplicate,R1,《医疗保障基金使用监督管理条例》（国务院令第735号）第三十八条第（三）项；domain/rules/医保违规负面清单.md §3.3 重复收费,（三）重复收费、超标准收费、分解项目收费；重复收费：已收取某诊疗项目费用，再单独收取该项目内涵或步骤已包含的相关项目费用。,price_table_sample.xlsx,3
+N1,项目N1,duplicate,R1,《医疗保障基金使用监督管理条例》（国务院令第735号）第三十八条第（三）项；domain/rules/医保违规负面清单.md §3.3 重复收费,（三）重复收费、超标准收费、分解项目收费；重复收费：已收取某诊疗项目费用，再单独收取该项目内涵或步骤已包含的相关项目费用。,price_table_sample.xlsx,4
+N2,项目N2（孤儿）,unknown,R3,医保结算清单字段规范；domain/dictionaries/医保结算清单字段规范.md §3.3,有则必填，无则空项；父级项目应存在且处于启用状态。,price_table_sample.xlsx,5

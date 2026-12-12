@@ -1,0 +1,63 @@
+# 规则集 v1：R1–R7 判定算子与依据（任务 5/25/30）
+# 依据文件：domain/rules/医保违规负面清单.md、domain/dictionaries/医保结算清单字段规范.md、
+#           domain/corpus/regulation/regulation_735_医疗保障基金使用监督管理条例.html
+version: v1
+rule_count: 7
+changed_at: 2026-11-21
+change_summary: 首版，R7 标经验推断
+
+  R1:
+    operator: groupBy(code).count>1
+    document: 国务院令第735号 第三十八条第（三）项
+    basis_file: domain/rules/医保违规负面清单.md §3.3
+    clause: 第三十八条第（三）项/§3.3
+    basis_text: "（三）重复收费、超标准收费、分解项目收费；重复收费：已收取某诊疗项目费用，再单独收取该项目内涵或步骤已包含的相关项目费用。"
+    empirical: false
+
+  R2:
+    operator: tarjanSCC.cyclePath
+    document: 国务院令第735号 第三十八条第（三）项
+    basis_file: domain/rules/医保违规负面清单.md §3.3
+    clause: 第三十八条第（三）项
+    basis_text: "（三）重复收费、超标准收费、分解项目收费；分解项目收费为成环挂错的后果。"
+    empirical: false
+
+  R3:
+    operator: parent.status=disabled OR parent.missing
+    document: 医保结算清单字段规范
+    basis_file: domain/dictionaries/医保结算清单字段规范.md §3.3
+    clause: §3.3
+    basis_text: "有则必填，无则空项；父级项目应存在且处于启用状态。"
+    empirical: false
+
+  R4:
+    operator: category != officialCodePrefix
+    document: 医保结算清单字段规范
+    basis_file: domain/dictionaries/医保结算清单字段规范.md §1
+    clause: §1 医疗收费信息98项
+    basis_text: "医疗收费信息按 14 类费用分列：床位/诊察/检查/化验/治疗/手术/护理/卫生材料/西药/中药饮片/中成药/一般诊疗/挂号/其他。"
+    empirical: false
+
+  R5:
+    operator: model.judge(duplicate|contained|unrelated|unknown)
+    document: 国务院令第735号 第三十八条第（三）项
+    basis_file: domain/rules/医保违规负面清单.md §3.3
+    clause: 第三十八条第（三）项
+    basis_text: "（三）重复收费、超标准收费、分解项目收费；两个写法不同的项目是不是同一件事由模型在候选集内判定。"
+    empirical: false
+
+  R6:
+    operator: derivedFrom(contained) + 含/包括/不含
+    document: 国务院令第735号 第三十八条第（三）项
+    basis_file: domain/rules/医保违规负面清单.md §3.3
+    clause: 第三十八条第（三）项
+    basis_text: "（三）重复收费、超标准收费、分解项目收费；项目内涵含/包括另一独立可收费项不得分解收费。"
+    empirical: false
+
+  R7:
+    operator: count(parent_code)>1
+    document: （经验推断）院内口径未见官方文件
+    basis_file: ""
+    clause: 待确认
+    basis_text: "一条项目挂多个上级，需人工确认。"
+    empirical: true

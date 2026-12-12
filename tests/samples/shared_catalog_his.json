@@ -1,0 +1,162 @@
+{
+  "code": 0,
+  "message": "ok",
+  "version": "2024年版",
+  "total": 12,
+  "items": [
+    {
+      "code": "010101000",
+      "name": "诊察费",
+      "aliases": [],
+      "parent_code": "",
+      "category_code": "0101",
+      "official_code": "010101000",
+      "content": "诊察类项目父级，按次计费",
+      "status": "启用",
+      "price": "0.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "010101001",
+      "name": "一般诊察费",
+      "aliases": [
+        "普通门诊诊察费"
+      ],
+      "parent_code": "010101000",
+      "category_code": "0101",
+      "official_code": "010101001",
+      "content": "包括诊察、门诊病历书写等",
+      "status": "启用",
+      "price": "15.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "010101001",
+      "name": "一般诊察费（普通门诊）",
+      "aliases": [
+        "普通门诊"
+      ],
+      "parent_code": "010101000",
+      "category_code": "0101",
+      "official_code": "010101001",
+      "content": "包括诊察、门诊病历书写等",
+      "status": "启用",
+      "price": "15.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "010101002",
+      "name": "住院诊察费",
+      "aliases": [],
+      "parent_code": "010101000",
+      "category_code": "0101",
+      "official_code": "010101002",
+      "content": "含住院期间的医师查房与病情记录",
+      "status": "启用",
+      "price": "25.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "020201000",
+      "name": "临床检验费",
+      "aliases": [
+        "检验费"
+      ],
+      "parent_code": "",
+      "category_code": "0202",
+      "official_code": "020201000",
+      "content": "检验类项目父级，已停用但子项仍在用",
+      "status": "停用",
+      "price": "0.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "020201001",
+      "name": "血常规检验",
+      "aliases": [
+        "血常规五分类"
+      ],
+      "parent_code": "020201000",
+      "category_code": "0202",
+      "official_code": "020201001",
+      "content": "含血细胞分析，不含其他检验项目",
+      "status": "启用",
+      "price": "28.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "020201001",
+      "name": "血常规检查",
+      "aliases": [],
+      "parent_code": "020201000",
+      "category_code": "0202",
+      "official_code": "020201001",
+      "content": "含血细胞分析，不含其他检验项目",
+      "status": "启用",
+      "price": "28.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "030301000",
+      "name": "治疗费",
+      "aliases": [],
+      "parent_code": "",
+      "category_code": "0303",
+      "official_code": "030301000",
+      "content": "治疗类项目父级，按次计费",
+      "status": "启用",
+      "price": "0.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "030301001",
+      "name": "静脉输液",
+      "aliases": [],
+      "parent_code": "030301000",
+      "category_code": "0303",
+      "official_code": "030301001",
+      "content": "包括静脉穿刺、输液、留置针护理",
+      "status": "启用",
+      "price": "12.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "030301002",
+      "name": "静脉留置针穿刺",
+      "aliases": [],
+      "parent_code": "030301000",
+      "category_code": "0303",
+      "official_code": "030301002",
+      "content": "含留置针穿刺及固定护理",
+      "status": "启用",
+      "price": "6.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "040401001",
+      "name": "𬭸苗医体质辨识",
+      "aliases": [
+        "苗医体质辨识"
+      ],
+      "parent_code": "",
+      "category_code": "0404",
+      "official_code": "040401001",
+      "content": "含体质辨识与调养建议",
+      "status": "启用",
+      "price": "88.00",
+      "source_version": "2024年版"
+    },
+    {
+      "code": "050501001",
+      "name": "普通床位费",
+      "aliases": [],
+      "parent_code": "050501000",
+      "category_code": "0505",
+      "official_code": "050501001",
+      "content": "按床日计费；父级码 050501000 不在本批样例中，用于孤儿边界",
+      "status": "停用",
+      "price": "35.00",
+      "source_version": "2024年版"
+    }
+  ]
+}

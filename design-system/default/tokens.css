@@ -1,0 +1,201 @@
+/* 收费项目字典查重系统 · 设计令牌
+ *
+ * 本文件由 scripts/build_tokens.py 从 design-system/default/tokens.json 生成。
+ * 请改 tokens.json 后重新生成，不要手改本文件。
+ * 硬约束：uis/UI_BASELINE.md（令牌先行 / 一屏一个主角 / 七态齐备）。
+ *
+ * 规则：界面代码里除 0、1px、100% 外不得出现裸色值、裸字号、裸间距，一律走令牌。
+ */
+
+:root {
+  /* === 色彩 === */
+  /* 页面底色，比纯白柔和 */
+  --color-bg-page: #F7F8F8;
+  /* 卡片底色 */
+  --color-bg-card: #FFFFFF;
+  /* 表头、次级区块底色 */
+  --color-bg-subtle: #F1F4F5;
+  /* 分隔填充、禁用底色 */
+  --color-bg-muted: #E9EDEF;
+  /* 反色底（托盘气泡） */
+  --color-bg-inverse: #1A1F24;
+  /* 正文，不用纯黑 */
+  --color-text-primary: #1A1F24;
+  /* 说明、时间、来源 */
+  --color-text-secondary: #5B6670;
+  /* 仅 placeholder 与禁用态 */
+  --color-text-placeholder: #98A2AC;
+  /* 深底上的文字 */
+  --color-text-inverse: #FFFFFF;
+  /* 1px 分隔线 */
+  --color-border-default: #E3E7EA;
+  /* 输入框、强调分隔 */
+  --color-border-strong: #CFD6DA;
+  /* 聚焦描边 */
+  --color-border-focus: #2B3972;
+  /* 财务场景低饱和靛蓝，主按钮 / 选中态 / 关键数据 */
+  --color-primary-base: #3C4C8C;
+  --color-primary-hover: #334380;
+  --color-primary-active: #2B3972;
+  /* 选中行底色、浅底标签 */
+  --color-primary-subtle: #EDF0F8;
+  --color-primary-border: #B9C3DF;
+  --color-primary-on: #FFFFFF;
+  /* 违规、失败、必须处理 */
+  --color-danger-base: #B42318;
+  --color-danger-subtle: #FEF3F2;
+  --color-danger-border: #FDA29B;
+  --color-danger-on: #FFFFFF;
+  /* 待确认、临界 */
+  --color-warning-base: #B54708;
+  --color-warning-subtle: #FFFAEB;
+  --color-warning-border: #FEC84B;
+  --color-warning-on: #FFFFFF;
+  /* 通过、已闭环 */
+  --color-success-base: #067647;
+  --color-success-subtle: #ECFDF3;
+  --color-success-border: #A6F4C5;
+  --color-success-on: #FFFFFF;
+  /* 提示、说明 */
+  --color-info-base: #175CD3;
+  --color-info-subtle: #EFF8FF;
+  --color-info-border: #B2DDFF;
+  --color-info-on: #FFFFFF;
+  /* 模态遮罩 */
+  --color-overlay: rgba(26, 31, 36, 0.45);
+  /* 焦点环颜色，主色加深一档 */
+  --color-ring: #2B3972;
+  --color-row-hover: #F4F6F7;
+  --color-row-selected: #EDF0F8;
+  /* 差异分组分布条，附文字标签 */
+  --color-chart-1: #3C4C8C;
+  --color-chart-2: #175CD3;
+  --color-chart-3: #B54708;
+  --color-chart-4: #067647;
+
+  /* === 字体 === */
+  /* 中文系统字体栈，不引入需要联网加载的字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  /* 仅用于收费编码、版本号与行号 */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* === 字号阶梯（rem） === */
+  /* 11px 辅助标记、单位、轴标签 */
+  --text-2xs: 0.6875rem;
+  /* 12px 表头、辅助说明、标签 */
+  --text-xs: 0.75rem;
+  /* 13px 表格正文、紧凑列表 */
+  --text-sm: 0.8125rem;
+  /* 14px 正文、表单、按钮 */
+  --text-base: 0.875rem;
+  /* 16px 区块标题、强调正文 */
+  --text-lg: 1rem;
+  /* 20px 页面内小节标题 */
+  --text-xl: 1.25rem;
+  /* 24px 页面主标题 */
+  --text-2xl: 1.5rem;
+  /* 26px 概览数字 */
+  --text-3xl: 1.625rem;
+  /* 32px 大屏标题 */
+  --text-4xl: 2rem;
+
+  /* === 行高 === */
+  /* 标题 */
+  --line-height-tight: 1.25;
+  /* 正文 */
+  --line-height-normal: 1.5;
+  /* 表格 */
+  --line-height-table: 1.35;
+  /* 数字卡片 */
+  --line-height-figure: 1.1;
+
+  /* === 间距栅格（4 基数 / 8 主格） === */
+  /* 4px 图标与文字间距 */
+  --space-1: 0.25rem;
+  /* 8px 相邻控件、紧凑单元格 */
+  --space-2: 0.5rem;
+  /* 12px 表单行内间距 */
+  --space-3: 0.75rem;
+  /* 16px 卡片内边距、区块间距 */
+  --space-4: 1rem;
+  /* 20px 宽松内边距、页面边距 */
+  --space-5: 1.25rem;
+  /* 24px 区块之间 */
+  --space-6: 1.5rem;
+  /* 32px 大区块之间 */
+  --space-8: 2rem;
+  /* 40px 页面顶部留白 */
+  --space-10: 2.5rem;
+
+  /* === 圆角 === */
+  /* 标签、输入框 */
+  --radius-sm: 4px;
+  /* 按钮、卡片，默认圆角 */
+  --radius-md: 6px;
+  /* 弹层、模态 */
+  --radius-lg: 10px;
+  /* 状态圆点、头像 */
+  --radius-full: 999px;
+
+  /* === 阴影（三级） === */
+  /* 卡片 */
+  --shadow-1: 0 1px 2px rgba(26, 31, 36, 0.04), 0 0 0 1px rgba(26, 31, 36, 0.02);
+  /* 弹层、下拉 */
+  --shadow-2: 0 4px 10px rgba(26, 31, 36, 0.08), 0 0 0 1px rgba(26, 31, 36, 0.03);
+  /* 模态、证据抽屉 */
+  --shadow-3: 0 12px 28px rgba(26, 31, 36, 0.12), 0 0 0 1px rgba(26, 31, 36, 0.04);
+
+  /* === 动效时长 === */
+  /* 按钮按下、勾选、开关 */
+  --dur-1: 120ms;
+  /* 悬停、展开、tooltip */
+  --dur-2: 180ms;
+  /* 面板、抽屉、弹窗 */
+  --dur-3: 240ms;
+  /* 批次切换、视图过渡 */
+  --dur-4: 320ms;
+
+  /* === 缓动 === */
+  /* 出场 */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* 入场 */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* 位移 */
+  --ease-inout: ease-in-out;
+
+  /* === 布局尺寸 === */
+  /* 左侧栏固定宽 */
+  --layout-sidebar-width: 240px;
+  /* 内容区最大宽，居中 */
+  --layout-content-max: 1280px;
+  --layout-header-height: 56px;
+  /* 表格标准行高 */
+  --layout-table-row-height: 36px;
+  /* 紧凑行高 */
+  --layout-table-row-height-compact: 32px;
+  /* 可点击行 */
+  --layout-table-row-height-clickable: 44px;
+  --layout-table-header-height: 40px;
+  /* 候选表可视区高度，超出内部滚动 */
+  --layout-table-scroll-height: 560px;
+  /* 候选表最小宽度，窄屏内部横向滚动 */
+  --layout-table-min-width: 680px;
+  /* 右侧证据抽屉宽度 */
+  --layout-drawer-width: 320px;
+  --layout-focus-ring-width: 2px;
+  --layout-focus-ring-offset: 2px;
+
+  /* === 层级 === */
+  --z-base: 0;
+  /* 粘性表头 */
+  --z-sticky: 100;
+  /* 抽屉浮层遮罩 */
+  --z-scrim: 150;
+  /* 证据抽屉 */
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}

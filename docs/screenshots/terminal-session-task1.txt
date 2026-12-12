@@ -1,0 +1,13 @@
+价表目录体检完成
+  目录条目：10 条
+  命中结论：4 条
+  结论表：out/audit.csv
+  体检表：out/metrics.csv
+  提示：跳过空行 1 行
+  提示：跳过重复表头行 1 行
+  提示：失败行 1 行（详见取数失败清单）
+  失败行：第 14 行缺少「项目编码」，该行未计入目录条目
+  样例（前 3 条）：
+    [duplicate] 010101001 一般诊察费 ← price_table_sample.xlsx:3 依据 R1
+    [duplicate] 010101001 一般诊察费(普通门诊) ← price_table_sample.xlsx:4 依据 R1
+    [duplicate] 020201001 血常规检验 ← price_table_sample.xlsx:6 依据 R1
